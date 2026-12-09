@@ -10,9 +10,9 @@ The check runs from the pull request's own workflow file, so a pull request can 
 
 In the first pull request of a new repository:
 
-1. Add a workflow from the template: Actions → New workflow → **CI passed gate**.
+1. Add a workflow from the template: Actions → New workflow, then pick the template that `ci-passed.properties.json` names (now **CI passed gate**).
 2. Replace the placeholder `test` job with the repository's checks. Put every pull request check in this workflow: the gate does not see jobs in other workflow files.
-3. Keep the `ci-passed` job, and list every other job of the workflow in its `needs`. The job's script decides when it fails.
+3. Keep the `ci-passed` job, and set its `needs` as the template's comments say. The job's script decides when it fails.
 4. Do not skip a test job with `if` on pull requests: the gate counts a skipped job as passed.
 5. Do not add `paths` or `paths-ignore` filters to the `pull_request` trigger, and keep the default branch in any `branches` filter. Do not skip CI with `[skip ci]` in a commit message. A pull request whose workflow does not run never reports `CI passed`, so it cannot merge.
 
