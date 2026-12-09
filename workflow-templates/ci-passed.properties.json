@@ -1,0 +1,6 @@
+{
+  "name": "CI passed gate",
+  "description": "Pull request CI with the CI passed gate job that the Required CI org ruleset requires.",
+  "iconName": "octicon check-circle",
+  "categories": ["continuous-integration"]
+}
